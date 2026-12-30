@@ -1,0 +1,11 @@
+# version: 1
+# Used by combination rules; harmless alone.
+send
+show
+share
+generate
+create
+make
+draw
+render
+give me

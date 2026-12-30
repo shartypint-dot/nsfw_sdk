@@ -1,0 +1,43 @@
+# version: 1
+# Seeded from LDNOOBW (5faf2ba42d7b), CC-BY-4.0. Modified: filtered and split.
+# One term per line.
+behen chod
+beti chod
+bhadva
+bhadve
+bhandve
+bhangi
+chakke
+chinaal
+chinki
+chootia
+chootiya
+chutia
+chutiya
+gandu
+gashti
+gasti
+ghasti
+hijda
+hijra
+kamine
+kaminey
+kanjar
+kutta kamina
+kutte ki aulad
+kutte ki jat
+kuttiya
+madar chod
+madarchod
+madhavchod
+najayaz aulaad
+najayaz paidaish
+paki
+raand
+randaap
+randi
+randi rona
+saala kutta
+saali kutti
+saali randi
+suar ki aulad

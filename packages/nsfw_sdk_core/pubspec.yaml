@@ -1,0 +1,20 @@
+name: nsfw_sdk_core
+description: >-
+  Rule-based text and prompt moderation that runs on the device, with categories,
+  policies and de-obfuscation. Pure Dart, no telemetry.
+version: 0.1.0
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_core
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+topics:
+  - moderation
+  - nsfw
+  - content-safety
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

@@ -1,0 +1,27 @@
+name: nsfw_sdk
+description: >-
+  On-device content moderation for Dart and Flutter: text, images, video and
+  spoken audio through one API.
+version: 0.1.0-dev.1
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+# Remove before the first release:
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+# Only pure Dart packages. Engines with native code are added by the app, and
+# Dart code that is not used is left out when an app is compiled.
+dependencies:
+  nsfw_sdk_audio: ^0.1.0-dev.1
+  nsfw_sdk_core: ^0.1.0
+  nsfw_sdk_image: ^0.1.0-dev.1
+  nsfw_sdk_text_ml: ^0.1.0-dev.1
+  nsfw_sdk_video: ^0.1.0-dev.1
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

@@ -1,0 +1,40 @@
+name: nsfw_sdk_image_onnx
+description: >-
+  Runs the nsfw_sdk image model on the device with ONNX Runtime, with a
+  SafeImage widget.
+version: 0.1.0-dev.1
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_image_onnx
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+# Remove before the first release, together with dependency_overrides:
+publish_to: none
+
+# Web is planned but not done: the model file cannot be verified there yet.
+platforms:
+  android:
+  ios:
+  linux:
+  macos:
+  windows:
+
+environment:
+  sdk: ^3.10.7
+  flutter: '>=3.38.0'
+
+dependencies:
+  crypto: ^3.0.0
+  flutter:
+    sdk: flutter
+  flutter_onnxruntime: ^1.10.0
+  nsfw_sdk_core: ^0.1.0
+  nsfw_sdk_image: ^0.1.0-dev.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+dependency_overrides:
+  nsfw_sdk_core:
+    path: ../nsfw_sdk_core
+  nsfw_sdk_image:
+    path: ../nsfw_sdk_image

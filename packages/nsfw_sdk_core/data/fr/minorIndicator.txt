@@ -1,0 +1,10 @@
+# version: 1
+# Ordinary words for a child or school student.
+enfant
+enfants
+mineur de moins
+écolier
+écolière
+adolescent
+adolescente
+adolescents

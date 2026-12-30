@@ -1,0 +1,8 @@
+# version: 1
+# Used by combination rules; harmless alone.
+lick
+licking
+suck
+sucking
+fondle
+fondling

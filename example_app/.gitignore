@@ -1,0 +1,8 @@
+build/
+.dart_tool/
+build_log.txt
+# Created by setup.sh.
+android/
+ios/
+macos/
+.metadata

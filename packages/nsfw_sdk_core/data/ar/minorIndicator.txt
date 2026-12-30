@@ -1,0 +1,9 @@
+# version: 1
+# Ordinary words for a child or school student.
+طفل
+طفلة
+أطفال
+قاصر
+قاصرة
+مراهق
+مراهقة

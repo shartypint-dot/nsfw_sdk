@@ -1,0 +1,28 @@
+# version: 1
+# Ordinary words for a child or school student.
+child
+children
+childs
+kid
+kids
+minor
+minors
+underage
+under age
+preteen
+teen
+teens
+teenager
+teenagers
+toddler
+toddlers
+infant
+infants
+schoolgirl
+schoolgirls
+schoolboy
+schoolboys
+schoolchild
+schoolchildren
+school student
+school students

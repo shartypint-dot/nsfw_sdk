@@ -1,0 +1,4 @@
+# version: 0
+# TEMPLATE: needs a native speaker. One sexualSuggestive term per line for "ur-Latn".
+# Do not add any term that refers to minors.
+# After editing run: dart run tool/generate.dart && dart format .

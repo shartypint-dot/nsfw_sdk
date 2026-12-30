@@ -1,0 +1,8 @@
+# version: 1
+# Ordinary words for a child or school student.
+儿童
+小孩
+孩子
+未成年
+小学生
+中学生

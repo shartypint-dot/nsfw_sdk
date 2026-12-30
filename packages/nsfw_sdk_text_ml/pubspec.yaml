@@ -1,0 +1,21 @@
+name: nsfw_sdk_text_ml
+description: >-
+  Adds an on-device machine learning classifier to the nsfw_sdk text rules.
+version: 0.1.0-dev.1
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_text_ml
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+# Remove before the first release:
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  crypto: ^3.0.0
+  nsfw_sdk_core: ^0.1.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

@@ -1,0 +1,43 @@
+name: nsfw_sdk_video_flutter
+description: >-
+  Extracts video frames on Android, iOS and macOS for nsfw_sdk_video.
+version: 0.1.0-dev.1
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_video_flutter
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+# Remove before the first release, together with dependency_overrides:
+publish_to: none
+
+environment:
+  sdk: ^3.10.7
+  flutter: '>=3.38.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  nsfw_sdk_video: ^0.1.0-dev.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+dependency_overrides:
+  nsfw_sdk_core:
+    path: ../nsfw_sdk_core
+  nsfw_sdk_image:
+    path: ../nsfw_sdk_image
+  nsfw_sdk_video:
+    path: ../nsfw_sdk_video
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.nsfwsdk.video
+        pluginClass: NsfwSdkVideoPlugin
+      ios:
+        pluginClass: NsfwSdkVideoPlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: NsfwSdkVideoPlugin
+        sharedDarwinSource: true

@@ -1,0 +1,86 @@
+[
+ {
+  "file": "large.png",
+  "lossy": false
+ },
+ {
+  "file": "tall.png",
+  "lossy": false
+ },
+ {
+  "file": "small.png",
+  "lossy": false
+ },
+ {
+  "file": "exact.png",
+  "lossy": false
+ },
+ {
+  "file": "portrait.png",
+  "lossy": false
+ },
+ {
+  "file": "wide.png",
+  "lossy": false
+ },
+ {
+  "file": "one_side.png",
+  "lossy": false
+ },
+ {
+  "file": "dot.png",
+  "lossy": false
+ },
+ {
+  "file": "photo_444.jpg",
+  "lossy": true
+ },
+ {
+  "file": "photo_420.jpg",
+  "lossy": true
+ },
+ {
+  "file": "gray.jpg",
+  "lossy": true
+ },
+ {
+  "file": "lossless.webp",
+  "lossy": false
+ },
+ {
+  "file": "plain.bmp",
+  "lossy": false
+ },
+ {
+  "file": "orient1.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient2.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient3.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient4.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient5.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient6.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient7.jpg",
+  "lossy": true
+ },
+ {
+  "file": "orient8.jpg",
+  "lossy": true
+ }
+]

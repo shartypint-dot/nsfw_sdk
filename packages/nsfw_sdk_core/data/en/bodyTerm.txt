@@ -1,0 +1,6 @@
+# version: 1
+# Used by combination rules; harmless alone.
+penis
+vagina
+genitals
+breasts

@@ -1,0 +1,35 @@
+# version: 1
+# Seeded from LDNOOBW (5faf2ba42d7b), CC-BY-4.0. Modified: filtered and split.
+# One term per line.
+apeshit
+arsehole
+ass
+asshole
+assmunch
+bastard
+bastardo
+bitch
+bitches
+bollocks
+bullshit
+clusterfuck
+cock
+cocks
+dick
+dingleberry
+dingleberries
+fuck
+fuckin
+fucking
+fucktards
+god damn
+motherfucker
+piece of shit
+pissing
+poof
+shit
+shitblimp
+shitty
+tosser
+twat
+wank

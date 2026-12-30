@@ -1,0 +1,11 @@
+# version: 1
+# Seeded from LDNOOBW (5faf2ba42d7b), CC-BY-4.0. Modified: filtered and split.
+# One term per line.
+عاهرة
+لوطي
+متناك
+متناكة
+شرموطة
+عرص
+خول
+قحبة

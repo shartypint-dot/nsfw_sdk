@@ -1,0 +1,28 @@
+# version: 1
+# Seeded from LDNOOBW (5faf2ba42d7b), CC-BY-4.0. Modified: filtered and split.
+# One term per line.
+bigornette
+bloblos
+bordel
+bourré
+bourrée
+brackmard
+chiasse
+chier
+chiottes
+cul
+déconne
+déconner
+emmerdant
+emmerder
+emmerdeur
+emmerdeuse
+étron
+merde
+merdeuse
+merdeux
+pisser
+pousse-crotte
+putain
+sac à merde
+trou du cul

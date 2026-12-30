@@ -1,0 +1,13 @@
+name: nsfw_sdk_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+workspace:
+  - packages/nsfw_sdk_core
+  - packages/nsfw_sdk_text_ml
+  - packages/nsfw_sdk_image
+  - packages/nsfw_sdk_video
+  - packages/nsfw_sdk_audio
+  - packages/nsfw_sdk

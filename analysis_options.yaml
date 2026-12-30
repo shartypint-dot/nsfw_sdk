@@ -1,0 +1,8 @@
+# The Flutter package is checked with `flutter analyze` inside its own folder.
+analyzer:
+  exclude:
+    - packages/nsfw_sdk_text_onnx/**
+    - packages/nsfw_sdk_image_onnx/**
+    - packages/nsfw_sdk_video_flutter/**
+    - packages/nsfw_sdk_audio_flutter/**
+    - example_app/**

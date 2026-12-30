@@ -1,0 +1,16 @@
+.dart_tool/
+build/
+pubspec.lock
+.DS_Store
+coverage/
+# Models are downloaded at runtime, never committed.
+*.onnx
+*.tflite
+__pycache__/
+nsfw_text_model/
+nsfw_text_model.zip
+release_log.txt
+# Internal notes, kept off the public repository.
+PENDING.md
+CLAUDE.md
+docs/BUILD_PROMPTS.md

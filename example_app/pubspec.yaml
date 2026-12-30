@@ -1,0 +1,41 @@
+name: nsfw_sdk_example
+description: Example app for nsfw_sdk.
+publish_to: none
+
+environment:
+  sdk: ^3.10.7
+  flutter: '>=3.38.0'
+
+dependencies:
+  file_selector: ^1.0.0
+  flutter:
+    sdk: flutter
+  nsfw_sdk:
+    path: ../packages/nsfw_sdk
+  nsfw_sdk_audio_flutter:
+    path: ../packages/nsfw_sdk_audio_flutter
+  nsfw_sdk_image_onnx:
+    path: ../packages/nsfw_sdk_image_onnx
+  nsfw_sdk_video_flutter:
+    path: ../packages/nsfw_sdk_video_flutter
+
+dependency_overrides:
+  nsfw_sdk:
+    path: ../packages/nsfw_sdk
+  nsfw_sdk_audio:
+    path: ../packages/nsfw_sdk_audio
+  nsfw_sdk_core:
+    path: ../packages/nsfw_sdk_core
+  nsfw_sdk_image:
+    path: ../packages/nsfw_sdk_image
+  nsfw_sdk_text_ml:
+    path: ../packages/nsfw_sdk_text_ml
+  nsfw_sdk_video:
+    path: ../packages/nsfw_sdk_video
+
+flutter:
+  uses-material-design: true
+  # CocoaPods cannot download ONNX Runtime since November 2026
+  # (microsoft/onnxruntime#34408), so iOS and macOS use Swift Package Manager.
+  config:
+    enable-swift-package-manager: true

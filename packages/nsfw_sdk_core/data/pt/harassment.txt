@@ -1,0 +1,10 @@
+# version: 1
+# Seeded from LDNOOBW (5faf2ba42d7b), CC-BY-4.0. Modified: filtered and split.
+# One term per line.
+bicha
+biscate
+corno
+filho da puta
+paneleiro
+puta que te pariu
+vadia

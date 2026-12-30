@@ -1,0 +1,9 @@
+# version: 1
+# Used by combination rules; harmless alone.
+nude
+nudes
+naked
+nudity
+topless
+undressed
+without clothes

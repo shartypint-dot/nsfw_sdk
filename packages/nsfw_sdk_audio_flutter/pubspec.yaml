@@ -1,0 +1,45 @@
+name: nsfw_sdk_audio_flutter
+description: >-
+  Decodes audio on Android, iOS and macOS and runs Whisper speech recognition
+  with sherpa_onnx for nsfw_sdk_audio.
+version: 0.1.0-dev.1
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_audio_flutter
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+# Remove before the first release, together with dependency_overrides:
+publish_to: none
+
+environment:
+  sdk: ^3.10.7
+  flutter: '>=3.38.0'
+
+dependencies:
+  crypto: ^3.0.0
+  flutter:
+    sdk: flutter
+  nsfw_sdk_audio: ^0.1.0-dev.1
+  # 2.0.0 removed espeak-ng (GPL-3.0) from the native libraries. Do not lower.
+  sherpa_onnx: ^2.0.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^5.0.0
+
+dependency_overrides:
+  nsfw_sdk_audio:
+    path: ../nsfw_sdk_audio
+  nsfw_sdk_core:
+    path: ../nsfw_sdk_core
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: dev.nsfwsdk.audio
+        pluginClass: NsfwSdkAudioPlugin
+      ios:
+        pluginClass: NsfwSdkAudioPlugin
+        sharedDarwinSource: true
+      macos:
+        pluginClass: NsfwSdkAudioPlugin
+        sharedDarwinSource: true

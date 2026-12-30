@@ -1,0 +1,22 @@
+name: nsfw_sdk_audio
+description: >-
+  On-device moderation of spoken content for nsfw_sdk: splits audio into
+  chunks, has them transcribed and checks the text. Sounds other than speech
+  are not detected.
+version: 0.1.0-dev.1
+repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_audio
+issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
+# Remove before the first release:
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+resolution: workspace
+
+dependencies:
+  nsfw_sdk_core: ^0.1.0
+
+dev_dependencies:
+  lints: ^5.0.0
+  test: ^1.25.0

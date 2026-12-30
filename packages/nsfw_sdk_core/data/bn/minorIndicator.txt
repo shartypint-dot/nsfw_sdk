@@ -1,0 +1,7 @@
+# version: 1
+# Ordinary words for a child or school student.
+শিশু
+শিশুদের
+বাচ্চা
+নাবালক
+নাবালিকা
