@@ -14,3 +14,7 @@ release_log.txt
 PENDING.md
 CLAUDE.md
 docs/BUILD_PROMPTS.md
+# Local IDE and Flutter tool files.
+.flutter-plugins-dependencies
+.idea/
+*.iml
