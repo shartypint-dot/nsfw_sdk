@@ -2,7 +2,7 @@ name: nsfw_sdk_core
 description: >-
   On-device text and prompt moderation for Dart and Flutter: allow, review or block,
   with clear reasons, custom lists and strictness presets. No server, no telemetry.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/shartypint-dot/nsfw_sdk/tree/main/packages/nsfw_sdk_core
 issue_tracker: https://github.com/shartypint-dot/nsfw_sdk/issues
 topics:

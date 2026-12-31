@@ -1,3 +1,7 @@
+## 0.1.2
+
+- Fixed the formatting of one source file.
+
 ## 0.1.1
 
 - `TextGuard.zeroTolerance()`, `restrictedWords` and `Policy.zeroTolerance()`
