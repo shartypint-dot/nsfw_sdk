@@ -91,8 +91,7 @@ final class TextGuard {
 
   static final _lists = <String, PhraseIndex<(Category, double)>>{};
 
-  static final _restrictedLists =
-      <String, PhraseIndex<(Category, double)>>{};
+  static final _restrictedLists = <String, PhraseIndex<(Category, double)>>{};
 
   static PhraseIndex<(Category, double)> _restricted(String language) =>
       _restrictedLists.putIfAbsent(language, () {
