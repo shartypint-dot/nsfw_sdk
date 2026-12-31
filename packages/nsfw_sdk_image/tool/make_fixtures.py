@@ -30,7 +30,7 @@ def scene(w, h):
 
 def expected(data):
     image = ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert("RGB")
-    return image.resize((224, 224), Image.Resampling.BILINEAR)
+    return image.resize((384, 384), Image.Resampling.BILINEAR)
 
 
 cases = []
@@ -50,7 +50,7 @@ def encode(image, fmt, **options):
 
 for name, size in {
     "large": (640, 480), "tall": (90, 400), "small": (50, 37),
-    "exact": (224, 224), "portrait": (480, 640), "wide": (400, 90), "one_side": (224, 301), "dot": (1, 1),
+    "exact": (384, 384), "portrait": (480, 640), "wide": (400, 90), "one_side": (384, 501), "dot": (1, 1),
 }.items():
     add(f"{name}.png", encode(scene(*size), "PNG", optimize=True), False)
 

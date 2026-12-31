@@ -18,3 +18,7 @@ docs/BUILD_PROMPTS.md
 .flutter-plugins-dependencies
 .idea/
 *.iml
+
+# Converted models are not committed
+/image_model/
+/image_model_v2/

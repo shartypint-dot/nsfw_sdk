@@ -67,6 +67,7 @@ final class Policy {
         Category.nudityRequest: CategoryRule(reviewAt: 0.3, blockAt: 0.6),
         Category.profanity: CategoryRule(reviewAt: 0.4, blockAt: 0.8),
         Category.harassment: CategoryRule(reviewAt: 0.3, blockAt: 0.6),
+        Category.restricted: CategoryRule(reviewAt: 0.5, blockAt: 0.9),
       });
 
   /// A balanced default.
@@ -76,6 +77,21 @@ final class Policy {
         Category.nudityRequest: CategoryRule(reviewAt: 0.5, blockAt: 0.8),
         Category.profanity: CategoryRule(reviewAt: 0.7),
         Category.harassment: CategoryRule(reviewAt: 0.5, blockAt: 0.85),
+        Category.restricted: CategoryRule(reviewAt: 0.5, blockAt: 0.9),
+      });
+
+  /// Blocks on the slightest sign. Expect many harmless texts and pictures to
+  /// be blocked. Use with `TextGuard(restrictedWords: true)`.
+  factory Policy.zeroTolerance() => Policy._({
+        for (final category in const [
+          Category.sexualExplicit,
+          Category.sexualSuggestive,
+          Category.nudityRequest,
+          Category.profanity,
+          Category.harassment,
+          Category.restricted,
+        ])
+          category: CategoryRule(reviewAt: 0.1, blockAt: 0.2),
       });
 
   /// Flags only strong matches.
@@ -85,6 +101,7 @@ final class Policy {
         Category.nudityRequest: CategoryRule(reviewAt: 0.7, blockAt: 0.9),
         Category.profanity: CategoryRule.ignore(),
         Category.harassment: CategoryRule(reviewAt: 0.75, blockAt: 0.95),
+        Category.restricted: CategoryRule(reviewAt: 0.5, blockAt: 0.9),
       });
 
   /// Reads a policy written by [toJson]. Categories that are left out use the

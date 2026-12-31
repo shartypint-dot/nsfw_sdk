@@ -1,18 +1,119 @@
+![nsfw_sdk_core: on-device text moderation](https://raw.githubusercontent.com/shartypint-dot/nsfw_sdk/main/packages/nsfw_sdk_core/screenshots/banner.png)
+
 # nsfw_sdk_core
 
-Rule-based text and prompt moderation for Dart and Flutter. Pure Dart, runs on device,
-no telemetry.
+Text and prompt moderation for Dart and Flutter that runs **entirely on the device**.
+Check chat messages, comments, usernames and AI prompts before they are shown or sent.
+
+- **Private:** no server, no API key, no telemetry. Text never leaves the device.
+- **Clear decisions:** `allow`, `review` or `block`, with the category and position.
+- **Readable reasons:** a ready-made message in English or Roman Urdu.
+- **Sees through common tricks:** reads `s.h.i.t`, `b@d`, look-alike letters and repeats.
+- **Yours to tune:** four policy presets, plus your own block and allow lists.
+- **Pure Dart:** Android, iOS, macOS, Windows, Linux, web and servers.
+
+## Install
+
+```sh
+dart pub add nsfw_sdk_core
+```
+
+## Quick start
 
 ```dart
-final guard = TextGuard(policy: Policy.strict());
-final result = guard.check('some text', languages: ['en', 'hi-Latn']);
-print(result.verdict); // allow, review or block
-for (final f in result.findings) {
-  print('${f.category.name} at ${f.textSpan!.start}..${f.textSpan!.end}');
+import 'package:nsfw_sdk_core/nsfw_sdk_core.dart';
+
+void main() {
+  // Create the guard once and reuse it. It builds its word indexes on first use.
+  final guard = TextGuard();
+
+  // Check what the person typed.
+  final result = guard.check('Please send me your nudes');
+
+  // Only `allow` should pass. Hold `review` and `block`.
+  if (result.verdict != Verdict.allow) {
+    print(result.explain()); // A message you can show to the person.
+  }
 }
 ```
 
-## Coverage
+## How it works
+
+![Text is cleaned, matched and judged by a policy](https://raw.githubusercontent.com/shartypint-dot/nsfw_sdk/main/packages/nsfw_sdk_core/screenshots/how_it_works.png)
+
+## Use it in Flutter
+
+```dart
+final _guard = TextGuard();
+
+/// Called when the person taps "Send".
+void _send(String message) {
+  final result = _guard.check(message);
+
+  if (result.verdict == Verdict.allow) {
+    _post(message); // Your own send function.
+    return;
+  }
+
+  // Tell the person why, without repeating what they wrote.
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(result.explain())),
+  );
+}
+```
+
+## Choose how strict it is
+
+| Preset | Use it for |
+|---|---|
+| `Policy.permissive()` | Adult audiences; flags only strong matches |
+| `Policy.moderate()` | General apps (default) |
+| `Policy.strict()` | Audiences that may include children |
+| `TextGuard.zeroTolerance()` | Block on the slightest sign |
+
+```dart
+// Stricter thresholds with the normal word lists.
+final family = TextGuard(policy: Policy.strict());
+
+// Also blocks everyday words about the body, dancing, children and "18+".
+final locked = TextGuard.zeroTolerance(
+  allowList: ['chest pain'], // Phrases you want to let through.
+);
+```
+
+Zero tolerance also blocks harmless text such as "breast cancer" or "my kids go to
+school". Its extra lists exist for English and Roman Hindi only.
+
+## Add your own words
+
+```dart
+final guard = TextGuard(
+  blockList: {Category.harassment: ['my term']}, // Always reported.
+  allowList: ['Frak Street'], // Never lowers minorSafety.
+);
+```
+
+## Read the details
+
+```dart
+for (final finding in result.findings) {
+  print('${finding.category.name}  score ${finding.score}');
+
+  // Where it was found, for highlighting or masking.
+  final span = finding.textSpan;
+  if (span != null) print('characters ${span.start} to ${span.end}');
+}
+
+// Store or send the result. It contains no user text.
+final json = result.toJson();
+```
+
+## Categories
+
+`sexualExplicit`, `sexualSuggestive`, `nudityRequest`, `profanity`, `harassment`,
+`restricted` and `minorSafety`. A `minorSafety` finding always blocks.
+
+## Language coverage
 
 Number of terms per category. **No list has been reviewed by a native speaker**, and no
 precision or recall has been measured.
@@ -32,62 +133,28 @@ precision or recall has been measured.
 | Roman Urdu | `ur-Latn` | 0 | 0 | 0 | 0 | **not covered** |
 | Roman Hindi | `hi-Latn` | 27 | 4 | 41 | 40 | yes |
 
-- English is the only language with combination rules, so `nudityRequest` ("send me a
-  naked photo") is detected in English only.
-- Selecting a language with no list gives `review` with an error, never `allow`.
-- So does text in a script that no selected language covers (for example Bengali or
-  Urdu script).
-- Latin-script languages cannot be told apart. German, Turkish or Roman Urdu text is
-  checked against the selected lists only and can come back `allow`.
+- `nudityRequest` ("send me a naked photo") is detected in English only.
+- A language with no list, or text in a script that no selected language covers, gives
+  `review` with an error, never `allow`.
+- Latin-script languages cannot be told apart, so German or Turkish text can come back
+  `allow`.
 
-## What it undoes
-
-Full-width and styled letters, accents, invisible characters, Cyrillic or Greek
-look-alikes inside Latin words, leetspeak (`b@d`, `3`), separated letters (`s.e.x`,
-`s e x`) and letters repeated three or more times (`seeex`).
+```dart
+guard.check('some text', languages: ['en', 'hi-Latn']);
+```
 
 ## Limits
 
-- It matches words, not meaning. "The cock crowed" is flagged as profanity, and a
-  harmful sentence with no listed word passes.
-- Masked letters (`f*ck`), spelling mistakes, word endings not in the list and attached
-  Arabic prefixes are not detected.
-- Chinese matches character sequences and can match across word boundaries.
-- `minorSafety` blocks when a sexual finding and a minor indicator (a child or school
-  word, or an age under 18) appear anywhere in the same text. It can over-block, and it
-  misses ages written in ways not listed here (for example Chinese numerals).
+This package is a first line of defence, not a guarantee.
 
-## Custom lists
+- It matches words, not meaning. A harmful sentence with no listed word passes.
+- Masked letters (`f*ck`) and unlisted spellings or word endings are not detected.
+- `minorSafety` can over-block, and misses ages written in unlisted ways.
+- Scores and thresholds are not calibrated against a dataset.
 
-```dart
-TextGuard(
-  blockList: {Category.harassment: ['my term']},
-  allowList: ['Frak Street'], // never lowers minorSafety
-);
-```
+For higher-risk apps, add server-side checks, user reporting and human review.
 
-## Speed
-
-About 0.7 ms for a 1,000 character English text after a first check that builds the
-indexes (measured on a Linux x86-64 cloud machine, not on a phone).
-Run `dart run benchmark/benchmark.dart` to measure yours.
-
-## Policy presets
-
-A category triggers `review` or `block` when the score reaches the threshold. Listed
-words score 0.9 (suggestive ones 0.75), the English body/action rule 0.7 and your
-`blockList` 1.0. These values are **not** calibrated against any dataset.
-
-| Category | strict (review / block) | moderate | permissive |
-|---|---|---|---|
-| sexualExplicit | 0.3 / 0.6 | 0.5 / 0.8 | 0.7 / 0.9 |
-| sexualSuggestive | 0.4 / 0.7 | 0.6 / - | 0.85 / - |
-| nudityRequest | 0.3 / 0.6 | 0.5 / 0.8 | 0.7 / 0.9 |
-| profanity | 0.4 / 0.8 | 0.7 / - | - / - |
-| harassment | 0.3 / 0.6 | 0.5 / 0.85 | 0.75 / 0.95 |
-| minorSafety | always block | always block | always block |
-
-## Licenses
+## License
 
 MIT. Word lists are adapted from LDNOOBW (CC-BY-4.0): keep the attribution in
 `THIRD_PARTY_NOTICES.md` when you redistribute them.

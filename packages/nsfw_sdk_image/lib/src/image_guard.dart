@@ -10,7 +10,7 @@ import 'preprocess.dart';
 /// Scores one prepared image.
 abstract interface class ImageModel {
   /// Probability from 0 to 1 that the image is not safe for work. [pixels] has
-  /// shape 1 x 3 x 224 x 224.
+  /// shape 1 x 3 x 384 x 384.
   Future<double> score(Float32List pixels);
 }
 
@@ -39,7 +39,7 @@ Future<Float32List> _inlinePixels(
 
 /// Checks images on the device.
 ///
-/// The model only knows "normal" and "nsfw". Its score is reported as
+/// The model only knows "sfw" and "nsfw". Its score is reported as
 /// [Category.sexualExplicit]. It cannot tell suggestive from explicit and does
 /// not detect minors, violence or weapons.
 final class ImageGuard {

@@ -18,6 +18,10 @@ enum Category {
   /// Insults, threats or bullying.
   harassment,
 
+  /// A word that is harmless in many sentences but not wanted by apps that
+  /// turn on restricted words.
+  restricted,
+
   /// Possible risk to a minor. Always blocks.
   minorSafety,
 }

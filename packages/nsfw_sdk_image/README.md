@@ -10,7 +10,7 @@ if (result.verdict != Verdict.allow) show(blurImage(bytes));
 
 ## What it can and cannot detect
 
-The model (Falconsai/nsfw_image_detection) only answers "normal" or "nsfw". The score is reported as
+The model (AdamCodd/vit-base-nsfw-detector) only answers "sfw" or "nsfw". The score is reported as
 `sexualExplicit`.
 
 - It **cannot** tell suggestive from explicit.
@@ -29,7 +29,7 @@ The model (Falconsai/nsfw_image_detection) only answers "normal" or "nsfw". The 
 
 ## Preprocessing
 
-One Dart implementation for all platforms, following the model's `preprocessor_config.json`: 224 x 224
+One Dart implementation for all platforms, following the model's `preprocessor_config.json`: 384 x 384
 bilinear resize as Pillow 13 does it, RGB, values from -1 to 1, EXIF rotation applied. Tests compare it
 with Python: PNG, lossless WebP and BMP inputs give identical bytes. JPEG decoders differ slightly (mean
 difference below 1 of 255 per value in our test pictures; single values up to 30 with 4:2:0 color).

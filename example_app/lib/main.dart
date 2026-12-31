@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:nsfw_sdk/nsfw_sdk.dart';
@@ -24,7 +22,6 @@ class ExamplePage extends StatefulWidget {
 
 class _ExamplePageState extends State<ExamplePage> {
   final _text = TextEditingController();
-  final _imageHash = TextEditingController();
   ImageSupport? _images;
   SpeechSupport? _speech;
   OnnxImageModel? _imageModel;
@@ -33,6 +30,8 @@ class _ExamplePageState extends State<ExamplePage> {
   var _busy = false;
 
   NsfwGuard get _guard => NsfwGuard(
+        policy: Policy.zeroTolerance(),
+        restrictedWords: true,
         images: _images,
         video: VideoSupport(openVideo),
         speech: _speech,
@@ -41,7 +40,6 @@ class _ExamplePageState extends State<ExamplePage> {
   @override
   void dispose() {
     _text.dispose();
-    _imageHash.dispose();
     _imageModel?.close();
     _transcriber?.close();
     super.dispose();
@@ -67,6 +65,8 @@ class _ExamplePageState extends State<ExamplePage> {
   }
 
   String _show(ModerationReport report) => [
+        report.result.explain(ExplanationLanguage.romanUrdu),
+        '',
         'Verdict: ${report.verdict.name}',
         if (report.error != null) 'Problem: ${report.error!.message}',
         for (final f in report.findings)
@@ -118,15 +118,9 @@ class _ExamplePageState extends State<ExamplePage> {
         return lines.join('\n');
       });
 
-  // Pick image_int8.onnx made by tools/image_model/convert.py and paste its
-  // SHA-256 from manifest.json.
+  // Downloads the model on first use; later runs work offline.
   Future<void> _loadImageModel() => _run(() async {
-        final file = await openFile();
-        if (file == null) return 'No file chosen.';
-        final model = await OnnxImageModel.load(
-          File(file.path),
-          sha256: _imageHash.text.trim(),
-        );
+        final model = await OnnxImageModel.download();
         await _imageModel?.close();
         _imageModel = model;
         _images = ImageSupport(
@@ -208,12 +202,6 @@ class _ExamplePageState extends State<ExamplePage> {
               ],
             ),
             const Divider(height: 32),
-            TextField(
-              controller: _imageHash,
-              decoration:
-                  const InputDecoration(labelText: 'Image model SHA-256'),
-            ),
-            const SizedBox(height: 8),
             Wrap(
               spacing: 8,
               runSpacing: 8,

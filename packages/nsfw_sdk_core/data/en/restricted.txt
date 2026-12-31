@@ -1,0 +1,89 @@
+# Words blocked only in restricted (zero tolerance) mode. Ordinary words on purpose.
+sex
+sexy
+sexual
+sexually
+nude
+nudes
+nudity
+naked
+topless
+bottomless
+erotic
+erotica
+nsfw
+porn
+pornstar
+pornhub
+xvideos
+xnxx
+onlyfans
+escort
+orgasm
+masturbate
+masturbation
+intercourse
+genitals
+genitalia
+penis
+vagina
+vulva
+breast
+breasts
+boob
+boobs
+nipple
+nipples
+chest
+butt
+buttocks
+cleavage
+lingerie
+underwear
+bra
+panties
+bikini
+stripper
+striptease
+strip
+twerk
+twerking
+dance
+dancing
+dancer
+molest
+molestation
+rape
+abuse
+abusive
+harass
+harassment
+kid
+kids
+child
+children
+childhood
+teen
+teens
+teenage
+teenager
+teenagers
+minor
+minors
+underage
+schoolgirl
+schoolboy
+private part
+private parts
+adult content
+adult only
+adults only
+adult video
+adult videos
+adult site
+adult movie
+explicit content
+lap dance
+pole dance
+child abuse
+sexual abuse

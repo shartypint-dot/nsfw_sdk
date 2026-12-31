@@ -32,10 +32,12 @@ final class NsfwGuard {
     this.images,
     this.video,
     this.speech,
+    bool restrictedWords = false,
   }) : text = TextGuard(
           policy: policy,
           blockList: blockList,
           allowList: allowList,
+          restrictedWords: restrictedWords,
         );
 
   /// The word rules. Its policy is used everywhere.

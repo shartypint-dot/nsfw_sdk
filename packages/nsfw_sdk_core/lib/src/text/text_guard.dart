@@ -22,11 +22,16 @@ final class TextGuard {
   /// [blockList] adds your own terms per category. [allowList] stops listed
   /// words or phrases from being reported; it never affects `minorSafety`.
   /// [rules] replaces the default combination rules.
+  ///
+  /// [restrictedWords] also reports everyday words about the body, sex,
+  /// dancing, abuse and children, such as "chest", "dance" or "kids". The
+  /// lists exist for English and Roman Hindi only.
   TextGuard({
     Policy? policy,
     Map<Category, List<String>> blockList = const {},
     List<String> allowList = const [],
     List<CombinationRule>? rules,
+    this.restrictedWords = false,
   })  : policy = policy ?? Policy.moderate(),
         _rules = [for (final r in rules ?? defaultRules()) _Rule(r)] {
     for (final entry in blockList.entries) {
@@ -38,6 +43,21 @@ final class TextGuard {
       _allowed.add(term, true);
     }
   }
+
+  /// Every restricted word on, with [Policy.zeroTolerance].
+  factory TextGuard.zeroTolerance({
+    Map<Category, List<String>> blockList = const {},
+    List<String> allowList = const [],
+  }) =>
+      TextGuard(
+        policy: Policy.zeroTolerance(),
+        blockList: blockList,
+        allowList: allowList,
+        restrictedWords: true,
+      );
+
+  /// Whether the restricted word lists are on.
+  final bool restrictedWords;
 
   /// Texts longer than this (in UTF-16 units) are not scanned.
   static const maxLength = 100000;
@@ -70,6 +90,22 @@ final class TextGuard {
   };
 
   static final _lists = <String, PhraseIndex<(Category, double)>>{};
+
+  static final _restrictedLists =
+      <String, PhraseIndex<(Category, double)>>{};
+
+  static PhraseIndex<(Category, double)> _restricted(String language) =>
+      _restrictedLists.putIfAbsent(language, () {
+        final index = PhraseIndex<(Category, double)>();
+        for (final term
+            in wordLists[language]!['restricted'] ?? const <String>[]) {
+          index.add(term, (Category.restricted, 1.0));
+        }
+        return index;
+      });
+
+  /// "18+", which the word matcher would read as the number 18.
+  static final _adultsOnly = RegExp(r'(?<![0-9])18\s*\+(?!\s*[0-9])');
 
   /// Minor indicators of every language are always applied.
   static final _minorWords = () {
@@ -146,6 +182,8 @@ final class TextGuard {
 
     final matches = <Match<(Category, double)>>[
       for (final language in usable) ..._index(language).find(words),
+      if (restrictedWords)
+        for (final language in usable) ..._restricted(language).find(words),
       ..._custom.find(words),
       for (final rule in _rules) ...rule.find(words),
     ];
@@ -170,6 +208,12 @@ final class TextGuard {
       if (_sexual.contains(category)) sexual = true;
       if (allowed.any((a) => a.first <= m.first && a.last >= m.last)) continue;
       report(category, score, tokens[m.first].start, tokens[m.last].end);
+    }
+
+    if (restrictedWords) {
+      for (final m in _adultsOnly.allMatches(text)) {
+        report(Category.restricted, 1, m.start, m.end);
+      }
     }
 
     if (sexual) {

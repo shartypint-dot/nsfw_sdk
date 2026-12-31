@@ -2,6 +2,7 @@
 library;
 
 export 'src/category.dart';
+export 'src/explanation.dart';
 export 'src/finding.dart';
 export 'src/policy.dart';
 export 'src/result.dart';

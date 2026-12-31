@@ -1,9 +1,9 @@
-"""Converts Falconsai/nsfw_image_detection (Apache-2.0) to a quantized ONNX file.
+"""Converts AdamCodd/vit-base-nsfw-detector (Apache-2.0) to a quantized ONNX file.
 
     pip install torch transformers onnx onnxruntime pillow
     python convert.py --out image_model [--images FOLDER_OF_SAFE_IMAGES]
 
-Input "pixel_values": 1 x 3 x 224 x 224. Output "score": probability of "nsfw".
+Input "pixel_values": 1 x 3 x 384 x 384. Output "score": probability of "nsfw".
 """
 import argparse
 import hashlib
@@ -17,8 +17,8 @@ from onnxruntime.quantization import QuantType, quantize_dynamic
 from PIL import Image, ImageOps
 from transformers import AutoImageProcessor, AutoModelForImageClassification
 
-MODEL = "Falconsai/nsfw_image_detection"
-REVISION = "96cb0d0342c7afb80cab76ecc58b265fa44da256"
+MODEL = "AdamCodd/vit-base-nsfw-detector"
+REVISION = "8587de998f441aac03fdd57a85d2e4cb808c7d64"
 
 
 class Score(torch.nn.Module):
@@ -34,7 +34,7 @@ class Score(torch.nn.Module):
 def check_preprocessing(processor):
     """The Dart code has these values built in; stop if the model differs."""
     expected = {
-        "size": {"height": 224, "width": 224},
+        "size": {"height": 384, "width": 384},
         "image_mean": [0.5, 0.5, 0.5],
         "image_std": [0.5, 0.5, 0.5],
         "resample": 2,
@@ -55,7 +55,7 @@ def check_preprocessing(processor):
 
 def prepare(image):
     image = ImageOps.exif_transpose(image).convert("RGB")
-    image = image.resize((224, 224), Image.Resampling.BILINEAR)
+    image = image.resize((384, 384), Image.Resampling.BILINEAR)
     array = (np.asarray(image, np.float32) / 255 - 0.5) / 0.5
     return array.transpose(2, 0, 1)[None]
 
@@ -85,7 +85,7 @@ def main():
     model = AutoModelForImageClassification.from_pretrained(args.model, revision=revision)
     check_preprocessing(AutoImageProcessor.from_pretrained(args.model, revision=revision))
     labels = {name.lower(): int(i) for i, name in model.config.id2label.items()}
-    if set(labels) != {"normal", "nsfw"}:
+    if set(labels) != {"sfw", "nsfw"}:
         raise SystemExit(f"unexpected labels: {labels}")
     wrapped = Score(model, labels["nsfw"]).eval()
 
@@ -93,7 +93,7 @@ def main():
     small = out / "image_int8.onnx"
     torch.onnx.export(
         wrapped,
-        (torch.zeros(1, 3, 224, 224),),
+        (torch.zeros(1, 3, 384, 384),),
         str(full),
         input_names=["pixel_values"],
         output_names=["score"],

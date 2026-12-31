@@ -1,3 +1,11 @@
+## 0.1.1
+
+- `TextGuard.zeroTolerance()`, `restrictedWords` and `Policy.zeroTolerance()`
+  for apps that want to block on the slightest sign.
+- New README, commented example and screenshots.
+- `result.explain()` gives a message for the person, in English or Roman Urdu.
+- New `Category.restricted`. A `switch` over every category needs this case.
+
 ## 0.1.0
 
 - `TextGuard`: rule-based checking with de-obfuscation, combination rules, custom

@@ -27,6 +27,9 @@ dependencies:
   flutter_onnxruntime: ^1.10.0
   nsfw_sdk_core: ^0.1.0
   nsfw_sdk_image: ^0.1.0-dev.1
+  # The model downloader lives here.
+  nsfw_sdk_text_ml: ^0.1.0-dev.1
+  path_provider: ^2.1.0
 
 dev_dependencies:
   flutter_test:
@@ -38,3 +41,5 @@ dependency_overrides:
     path: ../nsfw_sdk_core
   nsfw_sdk_image:
     path: ../nsfw_sdk_image
+  nsfw_sdk_text_ml:
+    path: ../nsfw_sdk_text_ml

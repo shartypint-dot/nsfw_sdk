@@ -5,7 +5,7 @@ import 'package:image/image.dart' as img;
 import 'resize.dart';
 
 /// Width and height the model expects.
-const int modelImageSize = 224;
+const int modelImageSize = 384;
 
 /// The image could not be turned into model input.
 final class ImageException implements Exception {
@@ -46,7 +46,7 @@ final class PreparedImage {
   /// Creates the prepared input.
   PreparedImage(this.frames, {required this.complete});
 
-  /// One tensor of shape 1 x 3 x 224 x 224 per scored frame.
+  /// One tensor of shape 1 x 3 x 384 x 384 per scored frame.
   final List<Float32List> frames;
 
   /// False if some frames of an animation were left out.
